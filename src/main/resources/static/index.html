@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelStay - Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .sidebar-item.active {
+            background-color: #EEF2FF;
+            border-left: 4px solid #4F46E5;
+            color: #4F46E5;
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234F46E5' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Main Landing Page -->
+    <div id="landingPage" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-hotel text-indigo-600 text-3xl mr-3"></i>
+                        <span class="text-2xl font-bold text-gray-800">HostelStay</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Home</a>
+                        <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Browse Hostels</a>
+                        <a href="#" class="text-gray-700 hover:text-indigo-600 transition">About Us</a>
+                        <a href="#" onclick="showWardenApplicationForm(); return false;" class="text-gray-700 hover:text-indigo-600 transition font-semibold flex items-center">
+                            <span class="relative inline-flex items-center">
+                                <i class="fas fa-user-shield text-indigo-600 mr-2 text-lg"></i>
+                                Become a Warden
+                                <span class="absolute -top-2 -right-8 flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-600"></span>
+                                </span>
+                            </span>
+                        </a>
+                        <a href="#" class="text-gray-700 hover:text-indigo-600 transition">Contact</a>
+                        <button id="loginNavBtn" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">Login</button>
+                        <button id="signUpNavBtn" class="bg-gray-800 text-white px-6 py-2 rounded-lg hover:bg-gray-900 transition">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-pattern bg-gradient-to-br from-indigo-50 to-purple-50 py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-indigo-600 font-semibold mb-2 uppercase tracking-wide">Premium Student Accommodation</p>
+                        <h1 class="text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                            Find Your Perfect<br/>
+                            <span class="text-indigo-600">Hostel in Telangana</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8">
+                            Premium student accommodation with modern facilities and a supportive community environment.
+                        </p>
+                        
+                        <!-- Quick Info Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-building text-indigo-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-gray-800">5 Blocks</p>
+                                        <p class="text-sm text-gray-600">Boys & Girls Hostels</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-door-open text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-gray-800">120 Rooms</p>
+                                        <p class="text-sm text-gray-600">Single, Double & Triple</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-users text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl font-bold text-gray-800">250+ Students</p>
+                                        <p class="text-sm text-gray-600">Happy Residents</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden lg:block">
+                        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&h=400&fit=crop" alt="Hostel Room" class="rounded-2xl shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notice Board Section -->
+        <div class="py-10 bg-amber-50 border-y border-amber-200" id="noticeBoardSection">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-bullhorn text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">Notice Board</h2>
+                            <p class="text-sm text-gray-500">Official announcements from hostel administration</p>
+                        </div>
+                    </div>
+                </div>
+                <div id="noticesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="text-center py-8 text-gray-400 col-span-full">
+                        <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                        <p>Loading notices...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose HostelStay?</h2>
+                    <p class="text-gray-600">Premium facilities and services for students</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-wifi text-indigo-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">High-Speed WiFi</h3>
+                        <p class="text-gray-600">Stay connected with reliable 100 Mbps internet access in every room</p>
+                    </div>
+                    
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">24/7 Security</h3>
+                        <p class="text-gray-600">CCTV surveillance and trained security guards for your safety</p>
+                    </div>
+                    
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-utensils text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Quality Food</h3>
+                        <p class="text-gray-600">Nutritious 3-time meals with varied menu options daily</p>
+                    </div>
+                    
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-broom text-yellow-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Housekeeping</h3>
+                        <p class="text-gray-600">Daily cleaning services to maintain hygiene standards</p>
+                    </div>
+                    
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-dumbbell text-red-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Gym & Recreation</h3>
+                        <p class="text-gray-600">Modern gym equipment and indoor games facilities</p>
+                    </div>
+                    
+                    <div class="text-center p-6 hover:shadow-lg transition rounded-xl">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Study Rooms</h3>
+                        <p class="text-gray-600">Quiet study areas with comfortable seating and AC</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hostel Blocks Section -->
+        <div class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Hostel Blocks</h2>
+                    <p class="text-gray-600">Well-maintained blocks with dedicated wardens and facilities</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-gradient-to-br from-indigo-500 to-indigo-600 p-6 text-white">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">A Block</h3>
+                                <i class="fas fa-building text-3xl opacity-50"></i>
+                            </div>
+                            <p class="text-indigo-100">Boys Hostel</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Rooms:</span>
+                                    <span class="font-semibold text-gray-900">25</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Capacity:</span>
+                                    <span class="font-semibold text-gray-900">50 Students</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Warden:</span>
+                                    <span class="font-semibold text-gray-900">Mr. Sharma</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-gradient-to-br from-pink-500 to-pink-600 p-6 text-white">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">B Block</h3>
+                                <i class="fas fa-building text-3xl opacity-50"></i>
+                            </div>
+                            <p class="text-pink-100">Girls Hostel</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Rooms:</span>
+                                    <span class="font-semibold text-gray-900">20</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Capacity:</span>
+                                    <span class="font-semibold text-gray-900">40 Students</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Warden:</span>
+                                    <span class="font-semibold text-gray-900">Ms. Patel</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">C Block</h3>
+                                <i class="fas fa-building text-3xl opacity-50"></i>
+                            </div>
+                            <p class="text-blue-100">Boys Hostel</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Rooms:</span>
+                                    <span class="font-semibold text-gray-900">30</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Capacity:</span>
+                                    <span class="font-semibold text-gray-900">60 Students</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Warden:</span>
+                                    <span class="font-semibold text-gray-900">Mr. Kumar</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold">Limited</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 p-6 text-white">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">D Block</h3>
+                                <i class="fas fa-building text-3xl opacity-50"></i>
+                            </div>
+                            <p class="text-purple-100">Girls Hostel</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Rooms:</span>
+                                    <span class="font-semibold text-gray-900">22</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Capacity:</span>
+                                    <span class="font-semibold text-gray-900">44 Students</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Warden:</span>
+                                    <span class="font-semibold text-gray-900">Ms. Reddy</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 p-6 text-white">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-2xl font-bold">E Block</h3>
+                                <i class="fas fa-building text-3xl opacity-50"></i>
+                            </div>
+                            <p class="text-green-100">Boys Hostel</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Rooms:</span>
+                                    <span class="font-semibold text-gray-900">23</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Capacity:</span>
+                                    <span class="font-semibold text-gray-900">46 Students</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Warden:</span>
+                                    <span class="font-semibold text-gray-900">Mr. Singh</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Status:</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">What Our Students Say</h2>
+                    <p class="text-gray-600">Real experiences from our hostel residents</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=Priya+Sharma&background=4F46E5&color=fff&size=48" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Priya Sharma</h4>
+                                <p class="text-sm text-gray-600">B.Tech, JNTU Hyderabad</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-700 text-sm">"Best hostel experience! The facilities are excellent and the staff is very supportive. WiFi is super fast which helps a lot with online classes."</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=Rahul+Kumar&background=10B981&color=fff&size=48" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Rahul Kumar</h4>
+                                <p class="text-sm text-gray-600">MBA, Osmania University</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-700 text-sm">"The food quality is amazing and the rooms are spacious. Security is top-notch with CCTV everywhere. Highly recommend HostelStay!"</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=Sneha+Reddy&background=EF4444&color=fff&size=48" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Sneha Reddy</h4>
+                                <p class="text-sm text-gray-600">M.Sc, University of Hyderabad</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-3">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-gray-300"></i>
+                        </div>
+                        <p class="text-gray-700 text-sm">"Great environment for studying. The wardens are very helpful and responsive to any issues. The gym facility is a bonus!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mess Menu Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Weekly Mess Menu</h2>
+                    <p class="text-gray-600">Nutritious and delicious meals prepared with care</p>
+                    <div class="flex justify-center items-center space-x-6 mt-4">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-700">Vegetarian</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-red-500 rounded-full mr-2"></div>
+                            <span class="text-sm text-gray-700">Non-Vegetarian (Wed & Sun)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-7 gap-4">
+                    <!-- Monday -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-indigo-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Monday</h3>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Idli Sambar</li>
+                                    <li>• Coconut Chutney</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Rice</li>
+                                    <li>• Dal Tadka</li>
+                                    <li>• Aloo Gobi</li>
+                                    <li>• Roti</li>
+                                    <li>• Curd</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Paneer Butter Masala</li>
+                                    <li>• Jeera Rice</li>
+                                    <li>• Salad</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tuesday -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-green-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Tuesday</h3>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Poha</li>
+                                    <li>• Banana</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Rice</li>
+                                    <li>• Sambar</li>
+                                    <li>• Bhindi Fry</li>
+                                    <li>• Roti</li>
+                                    <li>• Buttermilk</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Chana Masala</li>
+                                    <li>• Veg Pulao</li>
+                                    <li>• Raita</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wednesday (Non-Veg) -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-red-300">
+                        <div class="bg-red-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Wednesday</h3>
+                            <p class="text-xs text-red-100">Non-Veg Day</p>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Upma</li>
+                                    <li>• Boiled Eggs</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Rice</li>
+                                    <li>• Chicken Curry 🍗</li>
+                                    <li>• Dal Fry</li>
+                                    <li>• Roti</li>
+                                    <li>• Salad</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Egg Curry 🥚</li>
+                                    <li>• Veg Fried Rice</li>
+                                    <li>• Curd</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thursday -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-yellow-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Thursday</h3>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Paratha</li>
+                                    <li>• Curd</li>
+                                    <li>• Pickle</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Rice</li>
+                                    <li>• Rajma Masala</li>
+                                    <li>• Cabbage Fry</li>
+                                    <li>• Roti</li>
+                                    <li>• Papad</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Mix Veg Curry</li>
+                                    <li>• Dal Makhani</li>
+                                    <li>• Rice</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friday -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-purple-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Friday</h3>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Dosa</li>
+                                    <li>• Sambar</li>
+                                    <li>• Chutney</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Rice</li>
+                                    <li>• Chole Masala</li>
+                                    <li>• Aloo Matar</li>
+                                    <li>• Roti</li>
+                                    <li>• Curd</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Palak Paneer</li>
+                                    <li>• Jeera Rice</li>
+                                    <li>• Salad</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saturday -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                        <div class="bg-blue-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Saturday</h3>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Puri Bhaji</li>
+                                    <li>• Jalebi</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Veg Biryani</li>
+                                    <li>• Raita</li>
+                                    <li>• Papad</li>
+                                    <li>• Gulab Jamun</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Kadai Paneer</li>
+                                    <li>• Dal Tadka</li>
+                                    <li>• Rice</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sunday (Non-Veg) -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-red-300">
+                        <div class="bg-red-600 text-white p-4 text-center">
+                            <h3 class="font-bold text-lg">Sunday</h3>
+                            <p class="text-xs text-red-100">Non-Veg Day</p>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-sun text-yellow-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Breakfast</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Bread Omelette</li>
+                                    <li>• Butter</li>
+                                    <li>• Tea/Coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-cloud-sun text-orange-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Lunch</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chicken Biryani 🍗</li>
+                                    <li>• Raita</li>
+                                    <li>• Boiled Egg</li>
+                                    <li>• Salad</li>
+                                    <li>• Ice Cream</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-moon text-indigo-500 mr-2"></i>
+                                    <h4 class="font-semibold text-gray-800 text-sm">Dinner</h4>
+                                </div>
+                                <ul class="text-xs text-gray-700 space-y-1 ml-6">
+                                    <li>• Chapati</li>
+                                    <li>• Fish Curry 🐟</li>
+                                    <li>• Veg Pulao</li>
+                                    <li>• Curd</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-indigo-50 border border-indigo-200 rounded-xl p-6">
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-info-circle text-indigo-600 text-2xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-indigo-900 mb-2">Important Notes:</h4>
+                            <ul class="text-sm text-indigo-800 space-y-1">
+                                <li>• Non-vegetarian meals are served twice a week (Wednesday & Sunday)</li>
+                                <li>• Vegetarian alternatives are always available for all meals</li>
+                                <li>• Menu may vary based on seasonal availability and special occasions</li>
+                                <li>• Special dietary requirements can be accommodated with prior notice</li>
+                                <li>• Meal timings: Breakfast (7:30-9:00 AM), Lunch (12:30-2:00 PM), Dinner (7:30-9:00 PM)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Types Section -->
+        <div class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Choose Your Room Type</h2>
+                    <p class="text-gray-600">Flexible options to suit your budget and preferences</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-transparent hover:border-indigo-500">
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-bed text-indigo-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Single Room</h3>
+                            <p class="text-gray-600 text-sm mb-4">Perfect for those who prefer privacy</p>
+                            <div class="text-3xl font-bold text-indigo-600 mb-4">₹12,000<span class="text-lg text-gray-600 font-normal">/month</span></div>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Private bathroom
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Study table & chair
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Wardrobe & storage
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    AC & WiFi included
+                                </li>
+                            </ul>
+                            <button class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-indigo-500 relative">
+                        <div class="absolute top-0 right-0 bg-indigo-600 text-white px-4 py-1 text-sm font-semibold rounded-bl-lg">
+                            Popular
+                        </div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-bed text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Double Room</h3>
+                            <p class="text-gray-600 text-sm mb-4">Share with a friend and save</p>
+                            <div class="text-3xl font-bold text-green-600 mb-4">₹8,000<span class="text-lg text-gray-600 font-normal">/month</span></div>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Shared bathroom
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    2 study tables & chairs
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Individual wardrobes
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    AC & WiFi included
+                                </li>
+                            </ul>
+                            <button class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border-2 border-transparent hover:border-indigo-500">
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-bed text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Triple Room</h3>
+                            <p class="text-gray-600 text-sm mb-4">Most affordable option</p>
+                            <div class="text-3xl font-bold text-blue-600 mb-4">₹6,000<span class="text-lg text-gray-600 font-normal">/month</span></div>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Shared bathroom
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    3 study tables & chairs
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Individual wardrobes
+                                </li>
+                                <li class="flex items-center text-sm text-gray-700">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    AC & WiFi included
+                                </li>
+                            </ul>
+                            <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Everything you need to know about HostelStay</p>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-lg p-6 hover:shadow-md transition">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-indigo-600 mr-3"></i>
+                            What is included in the monthly rent?
+                        </h3>
+                        <p class="text-gray-600 ml-9">Monthly rent includes accommodation, WiFi, electricity, water, housekeeping, and 3-time meals. AC usage may have additional charges in some locations.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 hover:shadow-md transition">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-indigo-600 mr-3"></i>
+                            Is there a security deposit required?
+                        </h3>
+                        <p class="text-gray-600 ml-9">Yes, a refundable security deposit of one month's rent is required at the time of admission. It will be refunded when you vacate the hostel.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 hover:shadow-md transition">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-indigo-600 mr-3"></i>
+                            What are the hostel timings?
+                        </h3>
+                        <p class="text-gray-600 ml-9">Gate closing time is 10:00 PM on weekdays and 11:00 PM on weekends. Late entry requires prior permission from the warden.</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 hover:shadow-md transition">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2 flex items-center">
+                            <i class="fas fa-question-circle text-indigo-600 mr-3"></i>
+                            Can I visit the hostel before booking?
+                        </h3>
+                        <p class="text-gray-600 ml-9">Absolutely! We encourage campus visits. Contact us to schedule a tour and see the facilities firsthand.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-hotel text-indigo-400 text-2xl mr-2"></i>
+                            <span class="text-xl font-bold">HostelStay</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Your home away from home. Premium student accommodation across Telangana.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                            <li><a href="#" class="hover:text-white transition">Browse Hostels</a></li>
+                            <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+                            <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Support</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+                            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                            <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Contact Us</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li class="flex items-center">
+                                <i class="fas fa-phone mr-2"></i>
+                                +91 9876543210
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-envelope mr-2"></i>
+                                info@hostelstay.com
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                Hyderabad, Telangana
+                            </li>
+                        </ul>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook text-xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                    <p>&copy; 2026 HostelStay. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signUpModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[95vh] overflow-y-auto relative">
+            <button id="closeSignUpBtn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900 transition text-xl w-8 h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-8 pt-10">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Join HostelStay</h2>
+                    <p class="text-gray-600 mt-2 text-sm md:text-base">Create your student account to start your accommodation journey.</p>
+                </div>
+                
+                <form id="signUpForm" class="space-y-4">
+                    <!-- Full Name -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="signupFullName" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. John Doe">
+                        </div>
+                        <span id="err-fullName" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+                    
+                    <!-- Email and Phone -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Email Address</label>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="email" id="signupEmail" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="student@univ.edu.in">
+                            </div>
+                            <span id="err-email" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Phone Number</label>
+                            <div class="relative">
+                                <i class="fas fa-phone absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="tel" id="signupPhone" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+91 98765 43210">
+                            </div>
+                            <span id="err-phone" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Gender and Username -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Gender</label>
+                            <div class="relative">
+                                <i class="fas fa-venus-mars absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <select id="signupGender" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white">
+                                    <option value="">Select Gender</option>
+                                    <option value="MALE">Male</option>
+                                    <option value="FEMALE">Female</option>
+                                </select>
+                            </div>
+                            <span id="err-gender" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Username</label>
+                            <div class="relative">
+                                <i class="fas fa-user-circle absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="signupUsername" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. john_doe">
+                            </div>
+                            <span id="err-username" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- University and Course -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">University</label>
+                            <div class="relative">
+                                <i class="fas fa-graduation-cap absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <select id="signupUniversity" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white">
+                                    <option value="">Select University</option>
+                                    <option value="osmania">Osmania University</option>
+                                    <option value="jntu">JNTU Hyderabad</option>
+                                    <option value="uoh">University of Hyderabad</option>
+                                    <option value="iiit">IIIT Hyderabad</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <span id="err-university" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Course</label>
+                            <div class="relative">
+                                <i class="fas fa-book absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <select id="signupCourse" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white">
+                                    <option value="">Select Course</option>
+                                    <option value="btech">B.Tech</option>
+                                    <option value="mtech">M.Tech</option>
+                                    <option value="bsc">B.Sc</option>
+                                    <option value="msc">M.Sc</option>
+                                    <option value="mba">MBA</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <span id="err-course" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Address -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Address</label>
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-4 top-4 text-gray-400"></i>
+                            <textarea id="signupAddress" required rows="3" class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Enter your complete address"></textarea>
+                        </div>
+                        <span id="err-address" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+                    
+                    <!-- Passport Photo Upload -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Passport Sized Photo <span class="text-red-500">*</span></label>
+                        <div id="passportPhotoBorder" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-indigo-500 transition">
+                            <input type="file" id="signupPassportPhoto" accept="image/*" required class="hidden" onchange="handlePassportPhotoUpload(this)">
+                            <label for="signupPassportPhoto" class="cursor-pointer">
+                                <i class="fas fa-user-circle text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-1 text-sm">Click to upload passport photo</p>
+                                <p class="text-xs text-gray-500">JPG, PNG only (Max 2MB)</p>
+                            </label>
+                            <div id="passportPhotoPreview" class="mt-3 hidden">
+                                <img id="passportPhotoImg" src="" alt="Passport Photo Preview" class="w-24 h-24 object-cover rounded-full mx-auto border-2 border-indigo-300">
+                                <p id="passportPhotoName" class="text-xs text-indigo-600 font-medium mt-1"></p>
+                            </div>
+                        </div>
+                        <span id="err-passportPhoto" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+
+                    <!-- ID Proof Upload -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">ID Proof (Institute ID Card / Aadhaar) <span class="text-red-500">*</span></label>
+                        <div id="idProofBorder" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-indigo-500 transition">
+                            <input type="file" id="signupIdProof" accept="image/*,.pdf" required class="hidden" onchange="handleFileUpload(this)">
+                            <label for="signupIdProof" class="cursor-pointer">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-1 text-sm">Click to upload ID proof</p>
+                                <p class="text-xs text-gray-500">JPG, PNG, PDF (Max 5MB)</p>
+                            </label>
+                            <div id="fileNameDisplay" class="mt-2 text-sm text-indigo-600 font-medium hidden"></div>
+                        </div>
+                        <span id="err-idProof" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Password</label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="password" id="signupPassword" required minlength="8" class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Min. 8 characters">
+                            </div>
+                            <span id="err-password" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Confirm Password</label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="password" id="signupConfirmPassword" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Repeat password">
+                            </div>
+                            <span id="err-confirmPassword" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div class="flex items-start">
+                        <input type="checkbox" id="signupTerms" required class="mt-1 mr-3 w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                        <label for="signupTerms" class="text-xs text-gray-600">
+                            I agree to the <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium">Terms of Service</a> and <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium">Privacy Policy</a> of HostelStay.
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                        Create Account <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    
+                    <!-- Info Message -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-start">
+                        <i class="fas fa-info-circle text-blue-600 mt-0.5 mr-2 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs text-blue-800 font-medium">Important:</p>
+                            <p class="text-xs text-blue-700">A verification link will be sent to your student email. Please verify your account to start booking.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warden Application Modal -->
+    <div id="wardenApplicationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[95vh] overflow-y-auto relative">
+            <button id="closeWardenApplicationBtn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900 transition text-xl w-8 h-8 flex items-center justify-center bg-gray-100 hover:bg-gray-200 rounded-full" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-8 pt-10">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Apply to Become a Warden</h2>
+                    <p class="text-gray-600 mt-2 text-sm md:text-base">Join our team and help manage hostel operations</p>
+                </div>
+                
+                <form id="wardenApplicationForm" class="space-y-4">
+                    <!-- Full Name -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Full Name</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="wardenFullName" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. John Doe">
+                        </div>
+                        <span id="werr-fullName" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+                    
+                    <!-- Email and Phone -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Email Address</label>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="email" id="wardenEmail" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="warden@example.com">
+                            </div>
+                            <span id="werr-email" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Phone Number</label>
+                            <div class="relative">
+                                <i class="fas fa-phone absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="tel" id="wardenPhone" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="+91 98765 43210">
+                            </div>
+                            <span id="werr-phone" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Gender and Age -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Gender</label>
+                            <div class="relative">
+                                <i class="fas fa-venus-mars absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <select id="wardenGender" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white">
+                                    <option value="">Select Gender</option>
+                                    <option value="MALE">Male</option>
+                                    <option value="FEMALE">Female</option>
+                                </select>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1"><i class="fas fa-info-circle mr-1"></i>Block assignment depends on gender</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Age</label>
+                            <div class="relative">
+                                <i class="fas fa-calendar absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="number" id="wardenAge" required min="25" max="65" class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. 35">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Username -->
+                        <div>
+                            <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Username</label>
+                            <div class="relative">
+                                <i class="fas fa-user-circle absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="wardenUsername" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Choose a unique username">
+                            </div>
+                        </div>
+                        
+                        <!-- Password Row -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Password</label>
+                                <div class="relative">
+                                    <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="password" id="wardenPassword" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Minimum 8 characters">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Confirm Password</label>
+                                <div class="relative">
+                                    <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="password" id="wardenConfirmPassword" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Re-enter password">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Qualification -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Highest Qualification</label>
+                        <div class="relative">
+                            <i class="fas fa-graduation-cap absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <select id="wardenQualification" required class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white">
+                                <option value="">Select Qualification</option>
+                                <option value="GRADUATE">Graduate</option>
+                                <option value="POST_GRADUATE">Post Graduate</option>
+                                <option value="DOCTORATE">Doctorate</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Years of Experience</label>
+                        <div class="relative">
+                            <i class="fas fa-briefcase absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="number" id="wardenExperience" required min="0" max="40" class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. 5">
+                        </div>
+                    </div>
+                    
+                    <!-- Address -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Address</label>
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-4 top-4 text-gray-400"></i>
+                            <textarea id="wardenAddress" required rows="3" class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Enter your complete address"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- Why do you want to become a warden -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Why do you want to become a warden?</label>
+                        <textarea id="wardenReason" required rows="4" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Tell us about your motivation and relevant experience..."></textarea>
+                    </div>
+                    
+                    <!-- ID Proof Upload -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">ID Proof (Aadhaar / PAN Card) <span class="text-red-500">*</span></label>
+                        <div id="wardenIdProofBorder" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-indigo-500 transition">
+                            <input type="file" id="wardenIdProof" accept="image/*,.pdf" required class="hidden" onchange="handleWardenFileUpload(this)">
+                            <label for="wardenIdProof" class="cursor-pointer">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-1 text-sm">Click to upload ID proof</p>
+                                <p class="text-xs text-gray-500">JPG, PNG, PDF (Max 5MB)</p>
+                            </label>
+                            <div id="wardenFileNameDisplay" class="mt-2 text-sm text-indigo-600 font-medium hidden"></div>
+                        </div>
+                        <span id="werr-idProof" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+
+                    <!-- Passport Photo Upload -->
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium uppercase text-xs">Passport Sized Photo <span class="text-red-500">*</span></label>
+                        <div id="wardenPassportPhotoBorder" class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-indigo-500 transition">
+                            <input type="file" id="wardenPassportPhoto" accept="image/*" required class="hidden" onchange="handleWardenPassportPhotoUpload(this)">
+                            <label for="wardenPassportPhoto" class="cursor-pointer">
+                                <i class="fas fa-user-circle text-3xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600 mb-1 text-sm">Click to upload passport photo</p>
+                                <p class="text-xs text-gray-500">JPG, PNG only (Max 2MB)</p>
+                            </label>
+                            <div id="wardenPassportPhotoPreview" class="mt-3 hidden">
+                                <img id="wardenPassportPhotoImg" src="" alt="Passport Photo Preview" class="w-24 h-24 object-cover rounded-full mx-auto border-2 border-indigo-300">
+                                <p id="wardenPassportPhotoName" class="text-xs text-indigo-600 font-medium mt-1"></p>
+                            </div>
+                        </div>
+                        <span id="werr-passportPhoto" class="hidden text-xs text-red-500 mt-1 flex items-center gap-1"><i class="fas fa-exclamation-circle"></i><span></span></span>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div class="border-2 border-indigo-200 rounded-lg p-4 bg-indigo-50">
+                        <h4 class="font-semibold text-indigo-900 mb-3 flex items-center">
+                            <i class="fas fa-file-contract mr-2"></i>Terms of Service for Wardens
+                        </h4>
+                        <div class="bg-white rounded-lg p-4 max-h-48 overflow-y-auto text-xs text-gray-700 space-y-2">
+                            <p class="font-semibold text-gray-900">By applying to become a warden, you agree to the following terms:</p>
+                            
+                            <div class="space-y-2">
+                                <div>
+                                    <p class="font-semibold text-gray-800">1. Responsibilities:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Maintain discipline and ensure student welfare in assigned blocks</li>
+                                        <li>• Be available 24/7 for emergency situations</li>
+                                        <li>• Conduct regular room inspections and maintain cleanliness standards</li>
+                                        <li>• Monitor student attendance and report irregularities</li>
+                                        <li>• Handle student complaints promptly and professionally</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">2. Code of Conduct:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Treat all students with respect and fairness</li>
+                                        <li>• Maintain confidentiality of student information</li>
+                                        <li>• No discrimination based on gender, religion, caste, or background</li>
+                                        <li>• Professional behavior at all times</li>
+                                        <li>• No acceptance of bribes or favors from students</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">3. Working Hours:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Minimum 8 hours daily presence in assigned block</li>
+                                        <li>• On-call availability for emergencies</li>
+                                        <li>• Participation in hostel meetings and training sessions</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">4. Block Assignment:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Male wardens will be assigned to boys' blocks only</li>
+                                        <li>• Female wardens will be assigned to girls' blocks only</li>
+                                        <li>• Maximum 3 wardens per block</li>
+                                        <li>• Block assignment is at the discretion of admin</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">5. Termination:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Employment can be terminated for misconduct or negligence</li>
+                                        <li>• 30 days notice required for resignation</li>
+                                        <li>• Admin reserves the right to reassign or terminate without prior notice in case of serious violations</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">6. Compensation:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Salary as per hostel policy</li>
+                                        <li>• Free accommodation in warden quarters (if available)</li>
+                                        <li>• Medical benefits as per policy</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <p class="font-semibold text-gray-800">7. Data Privacy:</p>
+                                    <ul class="ml-4 space-y-1">
+                                        <li>• Your personal information will be stored securely</li>
+                                        <li>• Information will be used only for employment purposes</li>
+                                        <li>• We comply with data protection regulations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p class="font-semibold text-gray-900 mt-3 pt-3 border-t">
+                                By submitting this application, you acknowledge that you have read, understood, and agree to abide by all the terms and conditions mentioned above.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <input type="checkbox" id="wardenTerms" required class="mt-1 mr-3 w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                        <label for="wardenTerms" class="text-xs text-gray-600">
+                            I have read and agree to the <span class="font-semibold text-indigo-600">Terms of Service for Wardens</span> mentioned above. I confirm that all information provided in this application is accurate and complete to the best of my knowledge.
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition font-semibold">
+                        Submit Application <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    
+                    <!-- Info Message -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 flex items-start">
+                        <i class="fas fa-info-circle text-blue-600 mt-0.5 mr-2 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs text-blue-800 font-medium">Application Review Process:</p>
+                            <p class="text-xs text-blue-700">Your application will be reviewed by the admin team. You will be notified via email once a decision is made.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginPage" class="hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+            <div class="flex items-center justify-center mb-6">
+                <i class="fas fa-hotel text-indigo-600 text-4xl mr-3"></i>
+                <h1 class="text-3xl font-bold text-gray-800">HostelStay</h1>
+            </div>
+            <h2 class="text-2xl font-semibold text-center mb-2 text-gray-700">Login</h2>
+            <p class="text-center text-gray-600 mb-6">Access your dashboard</p>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2 font-medium">Username</label>
+                    <input type="text" id="username" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter username">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2 font-medium">Password</label>
+                    <input type="password" id="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter password">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-200 font-semibold">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <button id="backToHomeBtn" class="text-indigo-600 hover:text-indigo-800 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+        <!-- Top Navigation -->
+        <nav class="bg-white shadow-md fixed w-full top-0 z-40">
+            <div class="px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-hotel text-indigo-600 text-2xl mr-2"></i>
+                    <span class="text-xl font-bold text-gray-800">HostelStay</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="bellBtn" class="relative text-gray-600 hover:text-indigo-600 transition">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span id="bellBadge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center"></span>
+                    </button>
+                    <button id="profileBtn" class="flex items-center space-x-2 hover:bg-gray-100 rounded-lg px-3 py-2 transition">
+                        <img id="topProfileImg" src="https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff" class="w-8 h-8 rounded-full">
+                        <i class="fas fa-chevron-down text-gray-600"></i>
+                    </button>
+                    <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="fixed left-0 top-16 h-full w-64 bg-white shadow-lg overflow-y-auto z-30">
+            <div id="sidebarMenu" class="py-4"></div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 mt-16 p-6 min-h-screen">
+            <div id="mainContent" class="fade-in"></div>
+        </main>
+
+        <!-- Right Profile Sidebar -->
+        <div id="profileSidebar" class="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">Profile</h3>
+                    <button id="closeProfileBtn" class="text-gray-600 hover:text-gray-800">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div class="text-center mb-6">
+                    <img id="profileImage" src="https://ui-avatars.com/api/?name=User&background=4F46E5&color=fff" class="w-24 h-24 rounded-full mx-auto mb-4">
+                    <h4 id="profileName" class="text-xl font-semibold text-gray-800"></h4>
+                    <p id="profileRole" class="text-indigo-600 font-medium"></p>
+                </div>
+                <div id="profileDetails" class="space-y-4"></div>
+                <div class="mt-6 space-y-3">
+                    <button id="openSettingsBtn" class="w-full bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200 transition">
+                        <i class="fas fa-cog mr-2"></i>Settings
+                    </button>
+                    <button id="profileLogoutBtn" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-800">Account Settings</h3>
+                <button id="closeSettingsBtn" class="text-gray-600 hover:text-gray-800">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Update Username Section -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3">Change Username</h4>
+                    <form id="updateUsernameForm" class="space-y-3">
+                        <div>
+                            <label class="block text-gray-700 text-sm mb-1">New Username</label>
+                            <input type="text" id="newUsername" required minlength="3" maxlength="50"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                   placeholder="Enter new username">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                            <i class="fas fa-save mr-2"></i>Update Username
+                        </button>
+                    </form>
+                </div>
+                
+                <hr class="border-gray-200">
+                
+                <!-- Update Password Section -->
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-800 mb-3">Change Password</h4>
+                    <form id="updatePasswordForm" class="space-y-3">
+                        <div>
+                            <label class="block text-gray-700 text-sm mb-1">Current Password</label>
+                            <input type="password" id="currentPassword" required
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                   placeholder="Enter current password">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm mb-1">New Password</label>
+                            <input type="password" id="newPassword" required minlength="6"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                   placeholder="Enter new password (min 6 characters)">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 text-sm mb-1">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" required minlength="6"
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                   placeholder="Confirm new password">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                            <i class="fas fa-lock mr-2"></i>Update Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="app-integrated.js"></script>
+</body>
+</html>
